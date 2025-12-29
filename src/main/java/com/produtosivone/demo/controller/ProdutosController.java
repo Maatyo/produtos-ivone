@@ -15,7 +15,7 @@ public class ProdutosController {
 
     public ProdutosController(ProdutoServico produtoServico) {
         this.produtoServico = produtoServico;
-    }git
+    }
     @GetMapping
     public List<Produtos> getAll(){return produtoServico.getAll();}
 

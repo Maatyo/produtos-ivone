@@ -31,4 +31,19 @@ public class ProdutoServico {
     public Optional<Produtos> getById(Long id) {
         return produtosRepository.findById(id);
     }
+
+    public Produtos buscarPorIdOuErro(Long id) {
+        return produtosRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Produto não encontrado"));
+    }
+
+    public void deletarPorId(Long id) {
+        Produtos produto = produtosRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Produto não encontrado"));
+
+        produtosRepository.delete(produto);
+    }
+
+
+
 }
